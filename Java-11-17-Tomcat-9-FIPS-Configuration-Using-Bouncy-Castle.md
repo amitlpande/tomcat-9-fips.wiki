@@ -18,7 +18,7 @@ openjdk version "17.0.7" 2023-04-18 LTS
 OpenJDK Runtime Environment Corretto-17.0.7.7.1 (build 17.0.7+7-LTS)
 OpenJDK 64-Bit Server VM Corretto-17.0.7.7.1 (build 17.0.7+7-LTS, mixed mode, sharing)
 
-## BouncyCastle FIPS JCE and JSSE providers:
+## BouncyCastle FIPS JCE and JSSE providers
 
 1. Download the FIPS compliant JCE provider from: https://www.bouncycastle.org/fips-java/ (`bc-fips-1.0.2.4.jar`)
 2. Download the FIPS compliant JSSE provider from: https://www.bouncycastle.org/fips-java/ (`bctls-fips-1.0.17.jar`)
@@ -32,7 +32,7 @@ The BCJSSE provider has a FIPS mode which helps restricts the provider to cipher
 parameters that can be offered in a FIPS compliant TLS client, or server, setup.
 
 
-# Steps to configure the BCFIPS provider (No code changes needed):
+# Steps to configure the BCFIPS provider (No code changes needed)
 
 1. Create a directory named `bc-fips` at a suitable location
 
@@ -97,7 +97,7 @@ xpoweredBy="false">
 8. Now the Tomcat is all set to run in FIPS mode! (Re)Start the Tomcat
    `TOMCAT_ROOT_DIR/bin/catalina.sh run` (Or whichever way you use to start the Tomcat server)
 
-# Notes:
+# Notes
 
 ## Keytool commands
 
