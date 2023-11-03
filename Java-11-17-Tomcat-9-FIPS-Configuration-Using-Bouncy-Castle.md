@@ -97,7 +97,6 @@ xpoweredBy="false">
 8. Now the Tomcat is all set to run in FIPS mode! (Re)Start the Tomcat
    `TOMCAT_ROOT_DIR/bin/catalina.sh run` (Or whichever way you use to start the Tomcat server)
 
-
 # Notes:
 
 ## Keytool commands
@@ -106,7 +105,6 @@ Importing existing keystores can be done using `keytool` as below.
 
 ```
 keytool -importkeystore -srckeystore <path to source key|trust store file> -srcstoretype <PKCS12|JKS|Or source key store's type> -deststoretype BCFKS -destkeystore <path to the destination key|trust store file> -srcstorepass <source key|trust store password> -srckeypass <destination key|trust store key password for importing private keys> -destkeypass <destination key|trust store key password of the imported private keys> -deststorepass  <destination key|trust store password> -providerpath "path to the bc-fips-1.0.2.4.jar" -providerclass org.bouncycastle.jcajce.provider.BouncyCastleFipsProvider
-
 ```
 To import existing trust store (which has CA, trusted certificates), we need not mention the `-srckeypass` and `-destkeypass` arguments as trusted certificate entries are not password-protected.
 
