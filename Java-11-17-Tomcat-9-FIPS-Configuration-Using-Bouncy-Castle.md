@@ -100,6 +100,7 @@ xpoweredBy="false">
 
 # Notes:
 
+## Keytool commands
 
 Importing existing keystores can be done using `keytool` as below.
 
