@@ -120,3 +120,28 @@ We could generate a new BCFIPS key store, trust store using the `keytool`, we ne
 ## Why BouncyCastle JSSE provider needed?
 
 https://bugs.openjdk.org/browse/JDK-8217835
+
+## Use FIPS compliant cipher suites
+
+If FIPS compliant cipher suites are not used, you might run into issues like below.
+
+```
+08-Sep-2020 14:37:51.086 SEVERE [main] org.apache.catalina.util.LifecycleBase.handleSubClassException Failed to initialize component [Connector[HTTP/1.1-8773]]
+               java.lang.ExceptionInInitializerError
+                              at sun.security.ssl.SSLCipher.isTransformationAvailable(SSLCipher.java:483)
+                              at sun.security.ssl.SSLCipher.<init>(SSLCipher.java:472)
+                              at sun.security.ssl.SSLCipher.<clinit>(SSLCipher.java:81)
+                              at sun.security.ssl.CipherSuite.<clinit>(CipherSuite.java:67)
+                              at sun.security.ssl.SSLContextImpl.getApplicableSupportedCipherSuites(SSLContextImpl.java:345)
+                              at sun.security.ssl.SSLContextImpl.access$100(SSLContextImpl.java:46)
+                              at sun.security.ssl.SSLContextImpl$AbstractTLSContext.<clinit>(SSLContextImpl.java:577)
+                              at java.lang.Class.forName0(Native Method)
+                              at java.lang.Class.forName(Class.java:264)
+                              at java.security.Provider$Service.getImplClass(Provider.java:1704)
+                              at java.security.Provider$Service.newInstance(Provider.java:1662)
+```
+
+## References
+https://en.wikipedia.org/wiki/FIPS_140-2
+
+https://en.wikipedia.org/wiki/FIPS_140-3
