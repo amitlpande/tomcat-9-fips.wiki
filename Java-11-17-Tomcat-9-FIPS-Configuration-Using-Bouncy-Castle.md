@@ -32,7 +32,7 @@ The BCJSSE provider has a FIPS mode which helps restricts the provider to cipher
 parameters that can be offered in a FIPS compliant TLS client, or server, setup.
 
 
-# Steps to configure the BCFIPS provider:
+# Steps to configure the BCFIPS provider (No code changes needed):
 
 1. Create a directory named `bc-fips` at a suitable location
 
